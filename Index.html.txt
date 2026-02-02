@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Dearest Dimple 🌷</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg: #fff0f6;
+      --pink: #ff3b7a;
+      --soft-pink: #ff85a1;
+      --glass: rgba(255, 255, 255, 0.95);
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Floating Hearts Animation Background */
+    body::before {
+      content: "❤️";
+      position: fixed;
+      top: -10%;
+      left: 10%;
+      font-size: 20px;
+      animation: float 10s infinite linear;
+      opacity: 0.2;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(110vh) rotate(0deg); }
+      100% { transform: translateY(-10vh) rotate(360deg); }
+    }
+
+    section {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1000px;
+    }
+
+    .card {
+      background: var(--glass);
+      padding: 40px 30px;
+      border-radius: 40px;
+      box-shadow: 0 20px 50px rgba(255, 59, 122, 0.15);
+      max-width: 450px;
+      width: 90%;
+      text-align: center;
+      border: 3px solid white;
+      animation: cardEntrance 0.8s ease-out;
+    }
+
+    @keyframes cardEntrance {
+      from { transform: scale(0.8) translateY(50px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    h1 { color: #444; font-size: 1.8rem; line-height: 1.4; }
+    .dimple-name { color: var(--pink); font-size: 2.2rem; display: block; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.05); }
+
+    .btn-container { 
+      margin-top: 40px; 
+      position: relative; 
+      height: 150px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button {
+      padding: 18px 35px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 8px 20px rgba(255, 59, 122, 0.2);
+    }
+
+    .yes-btn { background: var(--pink); color: white; z-index: 10; }
+    .yes-btn:hover { transform: scale(1.1); background: var(--soft-pink); }
+
+    .no-btn { 
+      background: #f0f0f0; 
+      color: #666; 
+      position: absolute; 
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    /* Polaroid Animation */
+    .gift-box { 
+      font-size: 120px; 
+      cursor: pointer; 
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .polaroid-stack {
+      display: none;
+      position: relative;
+      height: 380px;
+      margin-top: 20px;
+    }
+
+    .polaroid {
+      background: white;
+      padding: 15px 15px 50px 15px;
+      border-radius: 5px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      width: 280px;
+      position: absolute;
+      left: 50%;
+      margin-left: -140px;
+      transition: transform 0.5s;
+    }
+
+    .polaroid img { width: 100%; height: 300px; object-fit: cover; border-radius: 3px; }
+
+    /* Specific rotations for that "messy photo" look */
+    .p1 { transform: rotate(-8deg); z-index: 2; animation: slideInLeft 1s ease; }
+    .p2 { transform: rotate(8deg); z-index: 1; animation: slideInRight 1s ease; }
+
+    @keyframes slideInLeft { from { transform: translateX(-200px) rotate(-30deg); opacity: 0; } }
+    @keyframes slideInRight { from { transform: translateX(200px) rotate(30deg); opacity: 0; } }
+
+    .caption { font-family: 'Brush Script MT', cursive; font-size: 1.5rem; color: #555; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <section id="page1">
+    <div class="card">
+      <span style="font-size: 50px;">💐</span>
+      <h1>My Dearest <span class="dimple-name">Dimple</span> Will you be my Valentine? 🌷</h1>
+      <div class="btn-container">
+        <button class="yes-btn" onclick="nextPage('page2')">Absolutely YES! 🥰</button>
+        <button class="no-btn" id="no1">No</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="page2">
+    <div class="card">
+      <span style="font-size: 50px;">📍</span>
+      <h1>I'm so excited! <br>Do you wanna meet me?</h1>
+      <div class="btn-container">
+        <button class="yes-btn" onclick="nextPage('page3')">Yes, tell me when! 🏃‍♀️</button>
+        <button class="no-btn" id="no2">No</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="page3">
+    <div class="card">
+      <h1 id="giftTitle">A special gift, just for you! 🎁</h1>
+      <div id="giftIcon" class="gift-box" onclick="openGift()">🎁</div>
+      
+      <div id="photoContainer" class="polaroid-stack">
+        <div class="polaroid p2">
+          <img src="1000049233.png" alt="Sketch Version">
+          <div class="caption">Pure Soul ✨</div>
+        </div>
+        <div class="polaroid p1">
+          <img src="1000049234.jpg" alt="Real Version">
+          <div class="caption">Most Beautiful ❤️</div>
+        </div>
+      </div>
+      <p id="finalMsg" style="margin-top: 20px; display:none; color: var(--pink); font-weight: bold;">
+        You are the most beautiful person, inside and out!
+      </p>
+    </div>
+  </section>
+
+  <script>
+    // Page 1: Runaway "No"
+    const no1 = document.getElementById('no1');
+    no1.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 80);
+      no1.style.position = 'fixed';
+      no1.style.left = x + 'px';
+      no1.style.top = y + 'px';
+    });
+
+    // Page 2: Persistent "Please" No
+    const no2 = document.getElementById('no2');
+    const texts = ["No", "Please?", "Please Cutie 🥰", "Please Dimple na! ❤️", "Itna gussa? 🥺", "Ek baar maan jao!"];
+    let clicks = 0;
+
+    no2.addEventListener('click', () => {
+      clicks++;
+      if(clicks < texts.length) no2.innerText = texts[clicks];
+      const jumpX = (Math.random() - 0.5) * 250;
+      const jumpY = (Math.random() - 0.5) * 150;
+      no2.style.transform = `translate(${jumpX}px, ${jumpY}px)`;
+    });
+
+    function nextPage(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+      confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+    }
+
+    function openGift() {
+      document.getElementById('giftIcon').style.display = 'none';
+      document.getElementById('photoContainer').style.display = 'block';
+      document.getElementById('finalMsg').style.display = 'block';
+      document.getElementById('giftTitle').innerText = "Surprise for Dimple! ✨";
+      
+      var end = Date.now() + (3 * 1000);
+      (function frame() {
+        confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff3b7a', '#ff85a1'] });
+        confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff3b7a', '#ff85a1'] });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      }());
+    }
+  </script>
+</body>
+</html>
